@@ -1,0 +1,1139 @@
+{
+  "Config": {
+    "SstpNumber": "200",
+    "ProtocolMode": "ssr_emulator",
+    "ValidateTechnician": true,
+    "ValidateTerminal": true,
+    "ValidateEprom": false,
+    "ValidateSeq": false,
+    "AllowReinstallInstalled": true,
+    "DefaultMediaMessage": "BANCO TESTE SSR",
+    "EnabledEproms": [
+      "0100",
+      "0101",
+      "0200",
+      "0900"
+    ]
+  },
+  "Terminals": [
+    {
+      "Id": 1,
+      "TerminalNumber": "101",
+      "SerialNumber": "TIP200-TESTE-01",
+      "Cnl": "11000",
+      "Status": "instalado",
+      "BillingMode": "autotarifado",
+      "TariffTableId": 1,
+      "EpromVersion": "0100",
+      "SeqNumber": 9,
+      "DisplayMode": "unidades",
+      "MediaMessage": "TIP-200 BANCADA",
+      "F1Number": "190",
+      "F2Number": "192",
+      "F3Number": "193",
+      "NextCommHour": "03:00",
+      "LastCommAt": "2026-12-22 12:11:00",
+      "LastCommType": "06 - Comunica\u00E7\u00E3o For\u00E7ada (Teste T\u00E9cnico)",
+      "Counters": {
+        "Reiniciacoes": 0,
+        "FalhaComunicacao": 0,
+        "FalhaProtocolo": 0,
+        "FalhaCabecote": 0,
+        "CartoesRecusados": 0,
+        "RegistrosArmazenados": 0,
+        "RegistrosDescartados": 0
+      },
+      "Notes": "Ramal 101 \u2014 pronto para teste f\u00EDsico ou virtual"
+    }
+  ],
+  "Technicians": [
+    {
+      "Id": 1,
+      "Code": "000001",
+      "Password": "1234",
+      "Name": "T\u00E9cnico Bancada 01",
+      "Active": true,
+      "FullReg": "0000011234"
+    },
+    {
+      "Id": 2,
+      "Code": "123456",
+      "Password": "0000",
+      "Name": "T\u00E9cnico Padr\u00E3o Teste",
+      "Active": true,
+      "FullReg": "1234560000"
+    }
+  ],
+  "Tariffs": [
+    {
+      "Id": 1,
+      "Name": "Tabela Bancada Padr\u00E3o (Autotarifado)",
+      "Version": "001",
+      "UnitValueBrl": 0.15,
+      "FreePrefixes": [
+        "0800",
+        "190",
+        "192",
+        "193",
+        "100",
+        "102",
+        "103",
+        "180",
+        "197",
+        "199",
+        "9090"
+      ],
+      "Cadences": [
+        {
+          "Prefix": "LOCAL",
+          "InitialUnits": 1,
+          "CadenceSec": 120,
+          "Desc": "Chamada Local"
+        },
+        {
+          "Prefix": "0",
+          "InitialUnits": 2,
+          "CadenceSec": 30,
+          "Desc": "DDD / Longa Dist\u00E2ncia"
+        },
+        {
+          "Prefix": "9",
+          "InitialUnits": 2,
+          "CadenceSec": 45,
+          "Desc": "Celular Local"
+        }
+      ],
+      "BlockedCards": [],
+      "UpdatedAt": "2026-12-22 12:00:58"
+    }
+  ],
+  "CallRecords": [
+    {
+      "Id": 1,
+      "TerminalNumber": "101",
+      "CallType": "tarifada",
+      "DialedNumber": "32224455",
+      "CreditsUsed": 3,
+      "CardSerial": "IND-998122",
+      "DurationSec": 185,
+      "RecordedAt": "2026-12-22 12:01:54"
+    },
+    {
+      "Id": 2,
+      "TerminalNumber": "101",
+      "CallType": "nao_tarifada",
+      "DialedNumber": "0800707000",
+      "CreditsUsed": 0,
+      "CardSerial": "",
+      "DurationSec": 62,
+      "RecordedAt": "2026-12-22 12:01:54"
+    },
+    {
+      "Id": 3,
+      "TerminalNumber": "101",
+      "CallType": "tarifada",
+      "DialedNumber": "32224455",
+      "CreditsUsed": 3,
+      "CardSerial": "IND-998122",
+      "DurationSec": 185,
+      "RecordedAt": "2026-12-22 12:10:57"
+    },
+    {
+      "Id": 4,
+      "TerminalNumber": "101",
+      "CallType": "nao_tarifada",
+      "DialedNumber": "0800707000",
+      "CreditsUsed": 0,
+      "CardSerial": "",
+      "DurationSec": 62,
+      "RecordedAt": "2026-12-22 12:10:57"
+    }
+  ],
+  "Sessions": [
+    {
+      "SessionId": "S-20261222-121100-3717",
+      "TerminalNumber": "101",
+      "CommType": "06",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 170,
+      "BytesTx": 298,
+      "StartedAt": "2026-12-22 12:11:00",
+      "EndedAt": "2026-12-22 12:11:01",
+      "Summary": "Sucesso (06) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952260619,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952260620,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952260945,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 38 7D 03 DA 50",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002206\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:8}..P",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = DA 50"
+        },
+        {
+          "TsMs": 1797952260956,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "TX",
+          "HexData": "02 01 22 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 31 31 3A 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 39 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 66 61 6C 73 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 30 7D 03 F4 1F",
+          "AsciiPreview": "..\u0022.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002206\u0022,\u0022datetime\u0022:\u00222026-12-22 12:11:00\u0022,\u0022seq_number\u0022:9,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:false,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:0}...",
+          "Length": 296,
+          "Note": "SSR Autorizou 06 - Comunica\u00E7\u00E3o For\u00E7ada (Teste T\u00E9cnico) (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952260961,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952260964,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952261191,
+          "SessionId": "S-20261222-121100-3717",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-121057-6878",
+      "TerminalNumber": "101",
+      "CommType": "04",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 457,
+      "BytesTx": 994,
+      "StartedAt": "2026-12-22 12:10:57",
+      "EndedAt": "2026-12-22 12:10:59",
+      "Summary": "Sucesso (04) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952257371,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952257372,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952257705,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "RX",
+          "HexData": "02 01 07 20 7B 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 72 65 63 6F 72 64 73 22 3A 5B 7B 22 63 61 6C 6C 5F 74 79 70 65 22 3A 22 74 61 72 69 66 61 64 61 22 2C 22 64 69 61 6C 65 64 5F 6E 75 6D 62 65 72 22 3A 22 33 32 32 32 34 34 35 35 22 2C 22 63 72 65 64 69 74 73 5F 75 73 65 64 22 3A 33 2C 22 63 61 72 64 5F 73 65 72 69 61 6C 22 3A 22 49 4E 44 2D 39 39 38 31 32 32 22 2C 22 64 75 72 61 74 69 6F 6E 5F 73 65 63 22 3A 31 38 35 7D 2C 7B 22 63 61 6C 6C 5F 74 79 70 65 22 3A 22 6E 61 6F 5F 74 61 72 69 66 61 64 61 22 2C 22 64 69 61 6C 65 64 5F 6E 75 6D 62 65 72 22 3A 22 30 38 30 30 37 30 37 30 30 30 22 2C 22 63 72 65 64 69 74 73 5F 75 73 65 64 22 3A 30 2C 22 63 61 72 64 5F 73 65 72 69 61 6C 22 3A 22 22 2C 22 64 75 72 61 74 69 6F 6E 5F 73 65 63 22 3A 36 32 7D 5D 7D 03 5D 62",
+          "AsciiPreview": "... {\u0022terminal_number\u0022:\u0022101\u0022,\u0022records\u0022:[{\u0022call_type\u0022:\u0022tarifada\u0022,\u0022dialed_number\u0022:\u002232224455\u0022,\u0022credits_used\u0022:3,\u0022card_serial\u0022:\u0022IND-998122\u0022,\u0022duration_sec\u0022:185},{\u0022call_type\u0022:\u0022nao_tarifada\u0022,\u0022dialed_number\u0022:\u00220800707000\u0022,\u0022credits_used\u0022:0,\u0022card_serial\u0022:\u0022\u0022,\u0022duration_sec\u0022:62}]}.]b",
+          "Length": 269,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:267] (final, BE) = 5D 62"
+        },
+        {
+          "TsMs": 1797952257716,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 00 17 21 7B 22 61 63 6B 22 3A 74 72 75 65 2C 22 73 61 76 65 64 22 3A 32 7D 03 AA 32",
+          "AsciiPreview": "...!{\u0022ack\u0022:true,\u0022saved\u0022:2}..2",
+          "Length": 29,
+          "Note": "SSR recebeu 2 bilhete(s) de chamada"
+        },
+        {
+          "TsMs": 1797952257880,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 34 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 37 7D 03 BD 6A",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002204\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:7}..j",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = BD 6A"
+        },
+        {
+          "TsMs": 1797952257883,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 01 21 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 34 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 31 30 3A 35 37 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 38 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 74 72 75 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 34 7D 03 0E FD",
+          "AsciiPreview": "..!.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002204\u0022,\u0022datetime\u0022:\u00222026-12-22 12:10:57\u0022,\u0022seq_number\u0022:8,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:true,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:4}...",
+          "Length": 295,
+          "Note": "SSR Autorizou 04 - Comunica\u00E7\u00E3o de Dados (Hor\u00E1rio Programado) (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952258069,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 00 88 31 7B 22 62 6C 6F 63 6B 22 3A 31 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 32 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 70 72 65 66 69 78 6F 73 5F 67 72 61 74 69 73 22 2C 22 64 61 74 61 22 3A 5B 22 30 38 30 30 22 2C 22 31 39 30 22 2C 22 31 39 32 22 2C 22 31 39 33 22 2C 22 31 30 30 22 2C 22 31 30 32 22 2C 22 31 30 33 22 2C 22 31 38 30 22 2C 22 31 39 37 22 2C 22 31 39 39 22 2C 22 39 30 39 30 22 5D 7D 03 12 5F",
+          "AsciiPreview": "...1{\u0022block\u0022:1,\u0022total\u0022:4,\u0022pct\u0022:25,\u0022section\u0022:\u0022prefixos_gratis\u0022,\u0022data\u0022:[\u00220800\u0022,\u0022190\u0022,\u0022192\u0022,\u0022193\u0022,\u0022100\u0022,\u0022102\u0022,\u0022103\u0022,\u0022180\u0022,\u0022197\u0022,\u0022199\u0022,\u00229090\u0022]}.._",
+          "Length": 142,
+          "Note": "Enviando Tabela bloco 1/4 (25%)"
+        },
+        {
+          "TsMs": 1797952258253,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 01 25 31 7B 22 62 6C 6F 63 6B 22 3A 32 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 35 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 63 61 64 65 6E 63 69 61 73 22 2C 22 64 61 74 61 22 3A 5B 7B 22 50 72 65 66 69 78 22 3A 22 4C 4F 43 41 4C 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 31 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 31 32 30 2C 22 44 65 73 63 22 3A 22 43 68 61 6D 61 64 61 20 4C 6F 63 61 6C 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 30 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 33 30 2C 22 44 65 73 63 22 3A 22 44 44 44 20 2F 20 4C 6F 6E 67 61 20 44 69 73 74 5C 75 30 30 45 32 6E 63 69 61 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 39 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 34 35 2C 22 44 65 73 63 22 3A 22 43 65 6C 75 6C 61 72 20 4C 6F 63 61 6C 22 7D 5D 7D 03 62 15",
+          "AsciiPreview": "..%1{\u0022block\u0022:2,\u0022total\u0022:4,\u0022pct\u0022:50,\u0022section\u0022:\u0022cadencias\u0022,\u0022data\u0022:[{\u0022Prefix\u0022:\u0022LOCAL\u0022,\u0022InitialUnits\u0022:1,\u0022CadenceSec\u0022:120,\u0022Desc\u0022:\u0022Chamada Local\u0022},{\u0022Prefix\u0022:\u00220\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:30,\u0022Desc\u0022:\u0022DDD / Longa Dist\\u00E2ncia\u0022},{\u0022Prefix\u0022:\u00229\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:45,\u0022Desc\u0022:\u0022Celular Local\u0022}]}.b.",
+          "Length": 299,
+          "Note": "Enviando Tabela bloco 2/4 (50%)"
+        },
+        {
+          "TsMs": 1797952258439,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 00 57 31 7B 22 62 6C 6F 63 6B 22 3A 33 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 37 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 61 72 69 66 61 5F 6D 6F 65 64 61 22 2C 22 64 61 74 61 22 3A 7B 22 75 6E 69 74 5F 76 61 6C 75 65 5F 62 72 6C 22 3A 30 2E 31 35 7D 7D 03 60 73",
+          "AsciiPreview": "..W1{\u0022block\u0022:3,\u0022total\u0022:4,\u0022pct\u0022:75,\u0022section\u0022:\u0022tarifa_moeda\u0022,\u0022data\u0022:{\u0022unit_value_brl\u0022:0.15}}.\u0060s",
+          "Length": 93,
+          "Note": "Enviando Tabela bloco 3/4 (75%)"
+        },
+        {
+          "TsMs": 1797952258627,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "02 00 7F 31 7B 22 62 6C 6F 63 6B 22 3A 34 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 31 30 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 65 63 6C 61 73 5F 65 5F 6D 69 64 69 61 22 2C 22 64 61 74 61 22 3A 7B 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6D 65 64 69 61 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 7D 7D 03 87 06",
+          "AsciiPreview": "...1{\u0022block\u0022:4,\u0022total\u0022:4,\u0022pct\u0022:100,\u0022section\u0022:\u0022teclas_e_midia\u0022,\u0022data\u0022:{\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022media\u0022:\u0022TIP-200 BANCADA\u0022}}...",
+          "Length": 133,
+          "Note": "Enviando Tabela bloco 4/4 (100%)"
+        },
+        {
+          "TsMs": 1797952258816,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "RX",
+          "HexData": "02 00 0C 30 7B 22 70 63 74 22 3A 31 30 30 7D 03 E0 10",
+          "AsciiPreview": "...0{\u0022pct\u0022:100}...",
+          "Length": 18,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:16] (final, BE) = E0 10"
+        },
+        {
+          "TsMs": 1797952258817,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "06",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "ACK confirma\u00E7\u00E3o tabela 100%"
+        },
+        {
+          "TsMs": 1797952259051,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952259052,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952259285,
+          "SessionId": "S-20261222-121057-6878",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-121054-AD64",
+      "TerminalNumber": "101",
+      "CommType": "00",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 188,
+      "BytesTx": 965,
+      "StartedAt": "2026-12-22 12:10:54",
+      "EndedAt": "2026-12-22 12:10:55",
+      "Summary": "Sucesso (00) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952254051,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952254052,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952254400,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 30 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 30 7D 03 AE EC",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002200\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:0}...",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = AE EC"
+        },
+        {
+          "TsMs": 1797952254411,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "02 01 21 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 30 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 31 30 3A 35 34 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 37 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 74 72 75 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 34 7D 03 09 89",
+          "AsciiPreview": "..!.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002200\u0022,\u0022datetime\u0022:\u00222026-12-22 12:10:54\u0022,\u0022seq_number\u0022:7,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:true,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:4}...",
+          "Length": 295,
+          "Note": "SSR Autorizou 00 - Instala\u00E7\u00E3o (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952254612,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "02 00 88 31 7B 22 62 6C 6F 63 6B 22 3A 31 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 32 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 70 72 65 66 69 78 6F 73 5F 67 72 61 74 69 73 22 2C 22 64 61 74 61 22 3A 5B 22 30 38 30 30 22 2C 22 31 39 30 22 2C 22 31 39 32 22 2C 22 31 39 33 22 2C 22 31 30 30 22 2C 22 31 30 32 22 2C 22 31 30 33 22 2C 22 31 38 30 22 2C 22 31 39 37 22 2C 22 31 39 39 22 2C 22 39 30 39 30 22 5D 7D 03 12 5F",
+          "AsciiPreview": "...1{\u0022block\u0022:1,\u0022total\u0022:4,\u0022pct\u0022:25,\u0022section\u0022:\u0022prefixos_gratis\u0022,\u0022data\u0022:[\u00220800\u0022,\u0022190\u0022,\u0022192\u0022,\u0022193\u0022,\u0022100\u0022,\u0022102\u0022,\u0022103\u0022,\u0022180\u0022,\u0022197\u0022,\u0022199\u0022,\u00229090\u0022]}.._",
+          "Length": 142,
+          "Note": "Enviando Tabela bloco 1/4 (25%)"
+        },
+        {
+          "TsMs": 1797952254812,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "02 01 25 31 7B 22 62 6C 6F 63 6B 22 3A 32 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 35 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 63 61 64 65 6E 63 69 61 73 22 2C 22 64 61 74 61 22 3A 5B 7B 22 50 72 65 66 69 78 22 3A 22 4C 4F 43 41 4C 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 31 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 31 32 30 2C 22 44 65 73 63 22 3A 22 43 68 61 6D 61 64 61 20 4C 6F 63 61 6C 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 30 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 33 30 2C 22 44 65 73 63 22 3A 22 44 44 44 20 2F 20 4C 6F 6E 67 61 20 44 69 73 74 5C 75 30 30 45 32 6E 63 69 61 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 39 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 34 35 2C 22 44 65 73 63 22 3A 22 43 65 6C 75 6C 61 72 20 4C 6F 63 61 6C 22 7D 5D 7D 03 62 15",
+          "AsciiPreview": "..%1{\u0022block\u0022:2,\u0022total\u0022:4,\u0022pct\u0022:50,\u0022section\u0022:\u0022cadencias\u0022,\u0022data\u0022:[{\u0022Prefix\u0022:\u0022LOCAL\u0022,\u0022InitialUnits\u0022:1,\u0022CadenceSec\u0022:120,\u0022Desc\u0022:\u0022Chamada Local\u0022},{\u0022Prefix\u0022:\u00220\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:30,\u0022Desc\u0022:\u0022DDD / Longa Dist\\u00E2ncia\u0022},{\u0022Prefix\u0022:\u00229\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:45,\u0022Desc\u0022:\u0022Celular Local\u0022}]}.b.",
+          "Length": 299,
+          "Note": "Enviando Tabela bloco 2/4 (50%)"
+        },
+        {
+          "TsMs": 1797952255011,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "02 00 57 31 7B 22 62 6C 6F 63 6B 22 3A 33 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 37 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 61 72 69 66 61 5F 6D 6F 65 64 61 22 2C 22 64 61 74 61 22 3A 7B 22 75 6E 69 74 5F 76 61 6C 75 65 5F 62 72 6C 22 3A 30 2E 31 35 7D 7D 03 60 73",
+          "AsciiPreview": "..W1{\u0022block\u0022:3,\u0022total\u0022:4,\u0022pct\u0022:75,\u0022section\u0022:\u0022tarifa_moeda\u0022,\u0022data\u0022:{\u0022unit_value_brl\u0022:0.15}}.\u0060s",
+          "Length": 93,
+          "Note": "Enviando Tabela bloco 3/4 (75%)"
+        },
+        {
+          "TsMs": 1797952255198,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "02 00 7F 31 7B 22 62 6C 6F 63 6B 22 3A 34 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 31 30 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 65 63 6C 61 73 5F 65 5F 6D 69 64 69 61 22 2C 22 64 61 74 61 22 3A 7B 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6D 65 64 69 61 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 7D 7D 03 87 06",
+          "AsciiPreview": "...1{\u0022block\u0022:4,\u0022total\u0022:4,\u0022pct\u0022:100,\u0022section\u0022:\u0022teclas_e_midia\u0022,\u0022data\u0022:{\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022media\u0022:\u0022TIP-200 BANCADA\u0022}}...",
+          "Length": 133,
+          "Note": "Enviando Tabela bloco 4/4 (100%)"
+        },
+        {
+          "TsMs": 1797952255386,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "RX",
+          "HexData": "02 00 0C 30 7B 22 70 63 74 22 3A 31 30 30 7D 03 E0 10",
+          "AsciiPreview": "...0{\u0022pct\u0022:100}...",
+          "Length": 18,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:16] (final, BE) = E0 10"
+        },
+        {
+          "TsMs": 1797952255387,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "06",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "ACK confirma\u00E7\u00E3o tabela 100%"
+        },
+        {
+          "TsMs": 1797952255619,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952255619,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952255851,
+          "SessionId": "S-20261222-121054-AD64",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120746-D1CF",
+      "TerminalNumber": "101",
+      "CommType": "03",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 170,
+      "BytesTx": 298,
+      "StartedAt": "2026-12-22 12:07:46",
+      "EndedAt": "2026-12-22 12:07:47",
+      "Summary": "Sucesso (03) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952066614,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952066617,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952066953,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 33 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 35 7D 03 A3 82",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002203\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:5}...",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = A3 82"
+        },
+        {
+          "TsMs": 1797952066955,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "TX",
+          "HexData": "02 01 22 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 33 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 37 3A 34 36 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 36 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 66 61 6C 73 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 30 7D 03 A9 50",
+          "AsciiPreview": "..\u0022.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002203\u0022,\u0022datetime\u0022:\u00222026-12-22 12:07:46\u0022,\u0022seq_number\u0022:6,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:false,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:0}..P",
+          "Length": 296,
+          "Note": "SSR Autorizou 03 - Falha \u2014 Rompimento do Cord\u00E3o do Monofone (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952066956,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952066957,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952067186,
+          "SessionId": "S-20261222-120746-D1CF",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120737-E967",
+      "TerminalNumber": "101",
+      "CommType": "00",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 188,
+      "BytesTx": 965,
+      "StartedAt": "2026-12-22 12:07:37",
+      "EndedAt": "2026-12-22 12:07:38",
+      "Summary": "Sucesso (00) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952057218,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952057221,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952057555,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 30 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 34 7D 03 72 2C",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002200\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:4}.r,",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = 72 2C"
+        },
+        {
+          "TsMs": 1797952057560,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "02 01 21 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 30 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 37 3A 33 37 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 35 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 74 72 75 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 34 7D 03 E8 6C",
+          "AsciiPreview": "..!.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002200\u0022,\u0022datetime\u0022:\u00222026-12-22 12:07:37\u0022,\u0022seq_number\u0022:5,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:true,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:4}..l",
+          "Length": 295,
+          "Note": "SSR Autorizou 00 - Instala\u00E7\u00E3o (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952057755,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "02 00 88 31 7B 22 62 6C 6F 63 6B 22 3A 31 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 32 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 70 72 65 66 69 78 6F 73 5F 67 72 61 74 69 73 22 2C 22 64 61 74 61 22 3A 5B 22 30 38 30 30 22 2C 22 31 39 30 22 2C 22 31 39 32 22 2C 22 31 39 33 22 2C 22 31 30 30 22 2C 22 31 30 32 22 2C 22 31 30 33 22 2C 22 31 38 30 22 2C 22 31 39 37 22 2C 22 31 39 39 22 2C 22 39 30 39 30 22 5D 7D 03 12 5F",
+          "AsciiPreview": "...1{\u0022block\u0022:1,\u0022total\u0022:4,\u0022pct\u0022:25,\u0022section\u0022:\u0022prefixos_gratis\u0022,\u0022data\u0022:[\u00220800\u0022,\u0022190\u0022,\u0022192\u0022,\u0022193\u0022,\u0022100\u0022,\u0022102\u0022,\u0022103\u0022,\u0022180\u0022,\u0022197\u0022,\u0022199\u0022,\u00229090\u0022]}.._",
+          "Length": 142,
+          "Note": "Enviando Tabela bloco 1/4 (25%)"
+        },
+        {
+          "TsMs": 1797952057943,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "02 01 25 31 7B 22 62 6C 6F 63 6B 22 3A 32 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 35 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 63 61 64 65 6E 63 69 61 73 22 2C 22 64 61 74 61 22 3A 5B 7B 22 50 72 65 66 69 78 22 3A 22 4C 4F 43 41 4C 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 31 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 31 32 30 2C 22 44 65 73 63 22 3A 22 43 68 61 6D 61 64 61 20 4C 6F 63 61 6C 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 30 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 33 30 2C 22 44 65 73 63 22 3A 22 44 44 44 20 2F 20 4C 6F 6E 67 61 20 44 69 73 74 5C 75 30 30 45 32 6E 63 69 61 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 39 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 34 35 2C 22 44 65 73 63 22 3A 22 43 65 6C 75 6C 61 72 20 4C 6F 63 61 6C 22 7D 5D 7D 03 62 15",
+          "AsciiPreview": "..%1{\u0022block\u0022:2,\u0022total\u0022:4,\u0022pct\u0022:50,\u0022section\u0022:\u0022cadencias\u0022,\u0022data\u0022:[{\u0022Prefix\u0022:\u0022LOCAL\u0022,\u0022InitialUnits\u0022:1,\u0022CadenceSec\u0022:120,\u0022Desc\u0022:\u0022Chamada Local\u0022},{\u0022Prefix\u0022:\u00220\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:30,\u0022Desc\u0022:\u0022DDD / Longa Dist\\u00E2ncia\u0022},{\u0022Prefix\u0022:\u00229\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:45,\u0022Desc\u0022:\u0022Celular Local\u0022}]}.b.",
+          "Length": 299,
+          "Note": "Enviando Tabela bloco 2/4 (50%)"
+        },
+        {
+          "TsMs": 1797952058129,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "02 00 57 31 7B 22 62 6C 6F 63 6B 22 3A 33 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 37 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 61 72 69 66 61 5F 6D 6F 65 64 61 22 2C 22 64 61 74 61 22 3A 7B 22 75 6E 69 74 5F 76 61 6C 75 65 5F 62 72 6C 22 3A 30 2E 31 35 7D 7D 03 60 73",
+          "AsciiPreview": "..W1{\u0022block\u0022:3,\u0022total\u0022:4,\u0022pct\u0022:75,\u0022section\u0022:\u0022tarifa_moeda\u0022,\u0022data\u0022:{\u0022unit_value_brl\u0022:0.15}}.\u0060s",
+          "Length": 93,
+          "Note": "Enviando Tabela bloco 3/4 (75%)"
+        },
+        {
+          "TsMs": 1797952058316,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "02 00 7F 31 7B 22 62 6C 6F 63 6B 22 3A 34 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 31 30 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 65 63 6C 61 73 5F 65 5F 6D 69 64 69 61 22 2C 22 64 61 74 61 22 3A 7B 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6D 65 64 69 61 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 7D 7D 03 87 06",
+          "AsciiPreview": "...1{\u0022block\u0022:4,\u0022total\u0022:4,\u0022pct\u0022:100,\u0022section\u0022:\u0022teclas_e_midia\u0022,\u0022data\u0022:{\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022media\u0022:\u0022TIP-200 BANCADA\u0022}}...",
+          "Length": 133,
+          "Note": "Enviando Tabela bloco 4/4 (100%)"
+        },
+        {
+          "TsMs": 1797952058504,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "RX",
+          "HexData": "02 00 0C 30 7B 22 70 63 74 22 3A 31 30 30 7D 03 E0 10",
+          "AsciiPreview": "...0{\u0022pct\u0022:100}...",
+          "Length": 18,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:16] (final, BE) = E0 10"
+        },
+        {
+          "TsMs": 1797952058507,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "06",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "ACK confirma\u00E7\u00E3o tabela 100%"
+        },
+        {
+          "TsMs": 1797952058739,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952058740,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952058971,
+          "SessionId": "S-20261222-120737-E967",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120730-3D28",
+      "TerminalNumber": "101",
+      "CommType": "06",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 170,
+      "BytesTx": 298,
+      "StartedAt": "2026-12-22 12:07:30",
+      "EndedAt": "2026-12-22 12:07:30",
+      "Summary": "Sucesso (06) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797952050079,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797952050080,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797952050404,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 33 7D 03 2A A1",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002206\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:3}.*.",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = 2A A1"
+        },
+        {
+          "TsMs": 1797952050406,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "TX",
+          "HexData": "02 01 22 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 37 3A 33 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 34 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 66 61 6C 73 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 30 7D 03 C5 DE",
+          "AsciiPreview": "..\u0022.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002206\u0022,\u0022datetime\u0022:\u00222026-12-22 12:07:30\u0022,\u0022seq_number\u0022:4,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:false,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:0}...",
+          "Length": 296,
+          "Note": "SSR Autorizou 06 - Comunica\u00E7\u00E3o For\u00E7ada (Teste T\u00E9cnico) (TPCI 101)"
+        },
+        {
+          "TsMs": 1797952050407,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797952050408,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797952050635,
+          "SessionId": "S-20261222-120730-3D28",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120211-FFD7",
+      "TerminalNumber": "101",
+      "CommType": "05",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 170,
+      "BytesTx": 298,
+      "StartedAt": "2026-12-22 12:02:11",
+      "EndedAt": "2026-12-22 12:02:12",
+      "Summary": "Sucesso (05) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797951731552,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797951731552,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797951731882,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 35 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 32 7D 03 FB 0F",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002205\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:2}...",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = FB 0F"
+        },
+        {
+          "TsMs": 1797951731888,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "TX",
+          "HexData": "02 01 22 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 35 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 32 3A 31 31 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 33 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 66 61 6C 73 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 30 7D 03 E9 8E",
+          "AsciiPreview": "..\u0022.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002205\u0022,\u0022datetime\u0022:\u00222026-12-22 12:02:11\u0022,\u0022seq_number\u0022:3,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:false,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:0}...",
+          "Length": 296,
+          "Note": "SSR Autorizou 05 - Desativa\u00E7\u00E3o (TPCI 101)"
+        },
+        {
+          "TsMs": 1797951731890,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797951731892,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797951732128,
+          "SessionId": "S-20261222-120211-FFD7",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120201-78B2",
+      "TerminalNumber": "101",
+      "CommType": "06",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 170,
+      "BytesTx": 298,
+      "StartedAt": "2026-12-22 12:02:01",
+      "EndedAt": "2026-12-22 12:02:02",
+      "Summary": "Sucesso (06) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797951721848,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797951721850,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797951722175,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 31 7D 03 44 C1",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002206\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:1}.D.",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: LRC / XOR-8 [1:-1] = C1, CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = 44 C1"
+        },
+        {
+          "TsMs": 1797951722181,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "TX",
+          "HexData": "02 01 22 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 36 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 32 3A 30 32 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 32 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 66 61 6C 73 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 30 7D 03 FD A9",
+          "AsciiPreview": "..\u0022.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002206\u0022,\u0022datetime\u0022:\u00222026-12-22 12:02:02\u0022,\u0022seq_number\u0022:2,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:false,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:0}...",
+          "Length": 296,
+          "Note": "SSR Autorizou 06 - Comunica\u00E7\u00E3o For\u00E7ada (Teste T\u00E9cnico) (TPCI 101)"
+        },
+        {
+          "TsMs": 1797951722183,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797951722184,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797951722406,
+          "SessionId": "S-20261222-120201-78B2",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    },
+    {
+      "SessionId": "S-20261222-120154-9EE1",
+      "TerminalNumber": "101",
+      "CommType": "04",
+      "Transport": "virtual",
+      "ProtocolMode": "ssr_emulator",
+      "Status": "ok",
+      "RejectReason": "",
+      "BytesRx": 457,
+      "BytesTx": 994,
+      "StartedAt": "2026-12-22 12:01:54",
+      "EndedAt": "2026-12-22 12:01:56",
+      "Summary": "Sucesso (04) TPCI 101",
+      "Events": [
+        {
+          "TsMs": 1797951714244,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Conectado: CONNECT 1200 V.22 (VIRTUAL) (modo=ssr_emulator)"
+        },
+        {
+          "TsMs": 1797951714248,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "05",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR pronto (ENQ 0x05)"
+        },
+        {
+          "TsMs": 1797951714600,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "RX",
+          "HexData": "02 01 07 20 7B 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 72 65 63 6F 72 64 73 22 3A 5B 7B 22 63 61 6C 6C 5F 74 79 70 65 22 3A 22 74 61 72 69 66 61 64 61 22 2C 22 64 69 61 6C 65 64 5F 6E 75 6D 62 65 72 22 3A 22 33 32 32 32 34 34 35 35 22 2C 22 63 72 65 64 69 74 73 5F 75 73 65 64 22 3A 33 2C 22 63 61 72 64 5F 73 65 72 69 61 6C 22 3A 22 49 4E 44 2D 39 39 38 31 32 32 22 2C 22 64 75 72 61 74 69 6F 6E 5F 73 65 63 22 3A 31 38 35 7D 2C 7B 22 63 61 6C 6C 5F 74 79 70 65 22 3A 22 6E 61 6F 5F 74 61 72 69 66 61 64 61 22 2C 22 64 69 61 6C 65 64 5F 6E 75 6D 62 65 72 22 3A 22 30 38 30 30 37 30 37 30 30 30 22 2C 22 63 72 65 64 69 74 73 5F 75 73 65 64 22 3A 30 2C 22 63 61 72 64 5F 73 65 72 69 61 6C 22 3A 22 22 2C 22 64 75 72 61 74 69 6F 6E 5F 73 65 63 22 3A 36 32 7D 5D 7D 03 5D 62",
+          "AsciiPreview": "... {\u0022terminal_number\u0022:\u0022101\u0022,\u0022records\u0022:[{\u0022call_type\u0022:\u0022tarifada\u0022,\u0022dialed_number\u0022:\u002232224455\u0022,\u0022credits_used\u0022:3,\u0022card_serial\u0022:\u0022IND-998122\u0022,\u0022duration_sec\u0022:185},{\u0022call_type\u0022:\u0022nao_tarifada\u0022,\u0022dialed_number\u0022:\u00220800707000\u0022,\u0022credits_used\u0022:0,\u0022card_serial\u0022:\u0022\u0022,\u0022duration_sec\u0022:62}]}.]b",
+          "Length": 269,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:267] (final, BE) = 5D 62"
+        },
+        {
+          "TsMs": 1797951714616,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 00 17 21 7B 22 61 63 6B 22 3A 74 72 75 65 2C 22 73 61 76 65 64 22 3A 32 7D 03 AA 32",
+          "AsciiPreview": "...!{\u0022ack\u0022:true,\u0022saved\u0022:2}..2",
+          "Length": 29,
+          "Note": "SSR recebeu 2 bilhete(s) de chamada"
+        },
+        {
+          "TsMs": 1797951714774,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "RX",
+          "HexData": "02 00 91 10 7B 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 34 22 2C 22 74 65 72 6D 69 6E 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 31 30 31 22 2C 22 73 65 72 69 61 6C 5F 6E 75 6D 62 65 72 22 3A 22 54 49 50 32 30 30 2D 54 45 53 54 45 2D 30 31 22 2C 22 74 65 63 68 6E 69 63 69 61 6E 5F 72 65 67 22 3A 22 30 30 30 30 30 31 31 32 33 34 22 2C 22 65 70 72 6F 6D 5F 76 65 72 73 69 6F 6E 22 3A 22 30 31 30 30 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 30 7D 03 38 FA",
+          "AsciiPreview": "....{\u0022comm_type\u0022:\u002204\u0022,\u0022terminal_number\u0022:\u0022101\u0022,\u0022serial_number\u0022:\u0022TIP200-TESTE-01\u0022,\u0022technician_reg\u0022:\u00220000011234\u0022,\u0022eprom_version\u0022:\u00220100\u0022,\u0022seq_number\u0022:0}.8.",
+          "Length": 151,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:149] (final, BE) = 38 FA"
+        },
+        {
+          "TsMs": 1797951714778,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 01 21 11 7B 22 61 63 63 65 70 74 65 64 22 3A 74 72 75 65 2C 22 63 6F 6D 6D 5F 74 79 70 65 22 3A 22 30 34 22 2C 22 64 61 74 65 74 69 6D 65 22 3A 22 32 30 32 36 2D 31 32 2D 32 32 20 31 32 3A 30 31 3A 35 34 22 2C 22 73 65 71 5F 6E 75 6D 62 65 72 22 3A 31 2C 22 62 69 6C 6C 69 6E 67 5F 6D 6F 64 65 22 3A 22 61 75 74 6F 74 61 72 69 66 61 64 6F 22 2C 22 64 69 73 70 6C 61 79 5F 6D 6F 64 65 22 3A 22 75 6E 69 64 61 64 65 73 22 2C 22 6D 65 64 69 61 5F 6D 65 73 73 61 67 65 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 2C 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6E 65 78 74 5F 63 6F 6D 6D 5F 68 6F 75 72 22 3A 22 30 33 3A 30 30 22 2C 22 73 65 6E 64 5F 74 61 62 6C 65 22 3A 74 72 75 65 2C 22 74 61 72 69 66 66 5F 76 65 72 73 69 6F 6E 22 3A 22 30 30 31 22 2C 22 74 6F 74 61 6C 5F 62 6C 6F 63 6B 73 22 3A 34 7D 03 92 34",
+          "AsciiPreview": "..!.{\u0022accepted\u0022:true,\u0022comm_type\u0022:\u002204\u0022,\u0022datetime\u0022:\u00222026-12-22 12:01:54\u0022,\u0022seq_number\u0022:1,\u0022billing_mode\u0022:\u0022autotarifado\u0022,\u0022display_mode\u0022:\u0022unidades\u0022,\u0022media_message\u0022:\u0022TIP-200 BANCADA\u0022,\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022next_comm_hour\u0022:\u002203:00\u0022,\u0022send_table\u0022:true,\u0022tariff_version\u0022:\u0022001\u0022,\u0022total_blocks\u0022:4}..4",
+          "Length": 295,
+          "Note": "SSR Autorizou 04 - Comunica\u00E7\u00E3o de Dados (Hor\u00E1rio Programado) (TPCI 101)"
+        },
+        {
+          "TsMs": 1797951714975,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 00 88 31 7B 22 62 6C 6F 63 6B 22 3A 31 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 32 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 70 72 65 66 69 78 6F 73 5F 67 72 61 74 69 73 22 2C 22 64 61 74 61 22 3A 5B 22 30 38 30 30 22 2C 22 31 39 30 22 2C 22 31 39 32 22 2C 22 31 39 33 22 2C 22 31 30 30 22 2C 22 31 30 32 22 2C 22 31 30 33 22 2C 22 31 38 30 22 2C 22 31 39 37 22 2C 22 31 39 39 22 2C 22 39 30 39 30 22 5D 7D 03 12 5F",
+          "AsciiPreview": "...1{\u0022block\u0022:1,\u0022total\u0022:4,\u0022pct\u0022:25,\u0022section\u0022:\u0022prefixos_gratis\u0022,\u0022data\u0022:[\u00220800\u0022,\u0022190\u0022,\u0022192\u0022,\u0022193\u0022,\u0022100\u0022,\u0022102\u0022,\u0022103\u0022,\u0022180\u0022,\u0022197\u0022,\u0022199\u0022,\u00229090\u0022]}.._",
+          "Length": 142,
+          "Note": "Enviando Tabela bloco 1/4 (25%)"
+        },
+        {
+          "TsMs": 1797951715167,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 01 25 31 7B 22 62 6C 6F 63 6B 22 3A 32 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 35 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 63 61 64 65 6E 63 69 61 73 22 2C 22 64 61 74 61 22 3A 5B 7B 22 50 72 65 66 69 78 22 3A 22 4C 4F 43 41 4C 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 31 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 31 32 30 2C 22 44 65 73 63 22 3A 22 43 68 61 6D 61 64 61 20 4C 6F 63 61 6C 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 30 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 33 30 2C 22 44 65 73 63 22 3A 22 44 44 44 20 2F 20 4C 6F 6E 67 61 20 44 69 73 74 5C 75 30 30 45 32 6E 63 69 61 22 7D 2C 7B 22 50 72 65 66 69 78 22 3A 22 39 22 2C 22 49 6E 69 74 69 61 6C 55 6E 69 74 73 22 3A 32 2C 22 43 61 64 65 6E 63 65 53 65 63 22 3A 34 35 2C 22 44 65 73 63 22 3A 22 43 65 6C 75 6C 61 72 20 4C 6F 63 61 6C 22 7D 5D 7D 03 62 15",
+          "AsciiPreview": "..%1{\u0022block\u0022:2,\u0022total\u0022:4,\u0022pct\u0022:50,\u0022section\u0022:\u0022cadencias\u0022,\u0022data\u0022:[{\u0022Prefix\u0022:\u0022LOCAL\u0022,\u0022InitialUnits\u0022:1,\u0022CadenceSec\u0022:120,\u0022Desc\u0022:\u0022Chamada Local\u0022},{\u0022Prefix\u0022:\u00220\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:30,\u0022Desc\u0022:\u0022DDD / Longa Dist\\u00E2ncia\u0022},{\u0022Prefix\u0022:\u00229\u0022,\u0022InitialUnits\u0022:2,\u0022CadenceSec\u0022:45,\u0022Desc\u0022:\u0022Celular Local\u0022}]}.b.",
+          "Length": 299,
+          "Note": "Enviando Tabela bloco 2/4 (50%)"
+        },
+        {
+          "TsMs": 1797951715366,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 00 57 31 7B 22 62 6C 6F 63 6B 22 3A 33 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 37 35 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 61 72 69 66 61 5F 6D 6F 65 64 61 22 2C 22 64 61 74 61 22 3A 7B 22 75 6E 69 74 5F 76 61 6C 75 65 5F 62 72 6C 22 3A 30 2E 31 35 7D 7D 03 60 73",
+          "AsciiPreview": "..W1{\u0022block\u0022:3,\u0022total\u0022:4,\u0022pct\u0022:75,\u0022section\u0022:\u0022tarifa_moeda\u0022,\u0022data\u0022:{\u0022unit_value_brl\u0022:0.15}}.\u0060s",
+          "Length": 93,
+          "Note": "Enviando Tabela bloco 3/4 (75%)"
+        },
+        {
+          "TsMs": 1797951715558,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "02 00 7F 31 7B 22 62 6C 6F 63 6B 22 3A 34 2C 22 74 6F 74 61 6C 22 3A 34 2C 22 70 63 74 22 3A 31 30 30 2C 22 73 65 63 74 69 6F 6E 22 3A 22 74 65 63 6C 61 73 5F 65 5F 6D 69 64 69 61 22 2C 22 64 61 74 61 22 3A 7B 22 66 31 22 3A 22 31 39 30 22 2C 22 66 32 22 3A 22 31 39 32 22 2C 22 66 33 22 3A 22 31 39 33 22 2C 22 6D 65 64 69 61 22 3A 22 54 49 50 2D 32 30 30 20 42 41 4E 43 41 44 41 22 7D 7D 03 87 06",
+          "AsciiPreview": "...1{\u0022block\u0022:4,\u0022total\u0022:4,\u0022pct\u0022:100,\u0022section\u0022:\u0022teclas_e_midia\u0022,\u0022data\u0022:{\u0022f1\u0022:\u0022190\u0022,\u0022f2\u0022:\u0022192\u0022,\u0022f3\u0022:\u0022193\u0022,\u0022media\u0022:\u0022TIP-200 BANCADA\u0022}}...",
+          "Length": 133,
+          "Note": "Enviando Tabela bloco 4/4 (100%)"
+        },
+        {
+          "TsMs": 1797951715755,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "RX",
+          "HexData": "02 00 0C 30 7B 22 70 63 74 22 3A 31 30 30 7D 03 E0 10",
+          "AsciiPreview": "...0{\u0022pct\u0022:100}...",
+          "Length": 18,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) | Presen\u00E7a de DLE (0x10) \u2014 poss\u00EDvel byte stuffing DLE-STX/DLE-ETX \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:16] (final, BE) = E0 10"
+        },
+        {
+          "TsMs": 1797951715755,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "06",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "ACK confirma\u00E7\u00E3o tabela 100%"
+        },
+        {
+          "TsMs": 1797951715986,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "RX",
+          "HexData": "02 00 0D 40 7B 22 62 79 65 22 3A 74 72 75 65 7D 03 21 85",
+          "AsciiPreview": "...@{\u0022bye\u0022:true}.!.",
+          "Length": 19,
+          "Note": "Poss\u00EDvel quadro STX (0x02) ... ETX (0x03) \u2014 CRC/CHK: CRC-16/CCITT-FALSE (init FFFF) [1:17] (final, BE) = 21 85"
+        },
+        {
+          "TsMs": 1797951715986,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "TX",
+          "HexData": "04",
+          "AsciiPreview": ".",
+          "Length": 1,
+          "Note": "SSR finalizou comunica\u00E7\u00E3o (EOT 0x04)"
+        },
+        {
+          "TsMs": 1797951716220,
+          "SessionId": "S-20261222-120154-9EE1",
+          "Direction": "EVENT",
+          "HexData": "",
+          "AsciiPreview": "",
+          "Length": 0,
+          "Note": "Sess\u00E3o encerrada: TPCI encerrou a chamada"
+        }
+      ]
+    }
+  ],
+  "Rules": [
+    {
+      "Id": 1,
+      "Name": "Responder ENQ (05) com ACK (06)",
+      "Enabled": false,
+      "MatchType": "contains_hex",
+      "MatchValue": "05",
+      "ReplyHex": "06",
+      "DelayMs": 80,
+      "Priority": 10
+    },
+    {
+      "Id": 2,
+      "Name": "Enviar ENQ (05) ao conectar (CONNECT)",
+      "Enabled": false,
+      "MatchType": "on_connect",
+      "MatchValue": "",
+      "ReplyHex": "05",
+      "DelayMs": 300,
+      "Priority": 20
+    }
+  ]
+}

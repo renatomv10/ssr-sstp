@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emulador SSR / SSTP — Daruma TIP-200 (TPCI)</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">SSR</div>
+      <div>
+        <h1>Emulador SSR / SSTP — Daruma TIP-200</h1>
+        <p class="subtitle">Sistema de Supervisão Remota &amp; Laboratório Sniffer 1200 bps (TPCI)</p>
+      </div>
+    </div>
+
+    <div class="status-strip">
+      <div class="mode-switch">
+        <label for="globalProtocolMode">Motor SSR:</label>
+        <select id="globalProtocolMode">
+          <option value="sniffer">Sniffer Passivo (Eng. Reversa)</option>
+          <option value="auto_reply">Auto-Resposta (Regras)</option>
+          <option value="ssr_emulator">Emulador SSR (Referência)</option>
+        </select>
+      </div>
+
+      <div class="leds" title="Sinais RS-232 do Modem">
+        <span class="led" id="led-cd">CD</span>
+        <span class="led" id="led-ri">RI</span>
+        <span class="led" id="led-dsr">DSR</span>
+        <span class="led" id="led-cts">CTS</span>
+      </div>
+
+      <div id="modemStateBadge" class="pill pill-off">DESCONECTADO</div>
+      <div id="wsStateBadge" class="pill pill-warn">WS...</div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="tab-modem">1. Modem &amp; Sniffer</button>
+    <button class="tab" data-tab="tab-terminals">2. Terminais TPCI &amp; Técnicos</button>
+    <button class="tab" data-tab="tab-tariffs">3. Tarifação, Bilhetes &amp; Sessões</button>
+    <button class="tab" data-tab="tab-simulator">4. Simulador TIP-200</button>
+    <button class="tab" data-tab="tab-guide">5. Guia de Bancada</button>
+  </nav>
+
+  <main class="container">
+    <!-- ABA 1: MODEM & SNIFFER -->
+    <section id="tab-modem" class="tab-panel active">
+      <div class="grid-2-uneven">
+        <!-- Coluna esquerda: Controle do Modem -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Gateway de Modem (Serial COM / Virtual)</h2>
+            <button id="btnRefreshPorts" class="btn btn-sm">Atualizar Portas</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="modemPort">Porta Serial (COM)</label>
+              <select id="modemPort"></select>
+            </div>
+            <div class="field">
+              <label for="modemPreset">Perfil de Modulação (1200 bps)</label>
+              <select id="modemPreset"></select>
+            </div>
+            <div class="field">
+              <label for="modemBaud">Baudrate DTE</label>
+              <select id="modemBaud">
+                <option value="1200">1200 bps</option>
+                <option value="2400">2400 bps</option>
+                <option value="9600" selected>9600 bps</option>
+                <option value="19200">19200 bps</option>
+                <option value="57600">57600 bps</option>
+                <option value="115200">115200 bps</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="modemFraming">Enquadramento Serial</label>
+              <select id="modemFraming">
+                <option value="8N1" selected>8N1 (Padrão)</option>
+                <option value="7E1">7E1 (7 bits, Par)</option>
+                <option value="7O1">7O1 (7 bits, Ímpar)</option>
+                <option value="8E1">8E1 (8 bits, Par)</option>
+                <option value="8N2">8N2 (2 stop bits)</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="presetDesc" class="hint-box"></p>
+
+          <div class="inline-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="modemAutoAnswer" checked />
+              Auto-atender (ATA) após
+            </label>
+            <input type="number" id="modemRings" value="1" min="1" max="10" class="input-tiny" />
+            <span>toque(s)</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnConnectSerial" class="btn btn-primary">Conectar Modem COM</button>
+            <button id="btnConnectVirtual" class="btn btn-accent">Modo Virtual (Sem Modem)</button>
+            <button id="btnDisconnect" class="btn btn-danger">Desconectar</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="btn-row">
+            <button id="btnAnswer" class="btn btn-sm">Atender (ATA)</button>
+            <button id="btnHangup" class="btn btn-sm btn-warn">Desligar (ATH)</button>
+            <input type="text" id="dialNumber" placeholder="Nº TPCI (Tipo 07)" class="input-sm" />
+            <button id="btnDial" class="btn btn-sm">Chamar TPCI (ATDT)</button>
+          </div>
+
+          <h3 class="subhead">Console AT do Modem</h3>
+          <div id="atConsole" class="console-box console-sm"></div>
+          <div class="inline-row mt-8">
+            <input type="text" id="atInput" placeholder="Comando AT (ex: ATI3, AT+MS?, ATS0?)" />
+            <button id="btnSendAT" class="btn btn-sm">Enviar AT</button>
+          </div>
+        </div>
+
+        <!-- Coluna direita: Sniffer Hex/ASCII ao vivo + TX Manual -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Sniffer de Protocolo (Tempo Real)</h2>
+              <span id="activeSessionLabel" class="muted">Nenhuma sessão online</span>
+            </div>
+            <div class="btn-row-tight">
+              <button id="btnExportActiveSession" class="btn btn-sm">Exportar Captura JSON</button>
+              <button id="btnClearSniffer" class="btn btn-sm">Limpar Tela</button>
+            </div>
+          </div>
+
+          <div id="snifferLog" class="console-box console-lg"></div>
+
+          <div class="tx-bar">
+            <div class="quick-bytes">
+              <span class="muted">Envio rápido:</span>
+              <button class="btn btn-xs" data-quick-hex="05" data-quick-note="ENQ (0x05)">ENQ 05</button>
+              <button class="btn btn-xs" data-quick-hex="06" data-quick-note="ACK (0x06)">ACK 06</button>
+              <button class="btn btn-xs" data-quick-hex="15" data-quick-note="NAK (0x15)">NAK 15</button>
+              <button class="btn btn-xs" data-quick-hex="04" data-quick-note="EOT (0x04)">EOT 04</button>
+              <button class="btn btn-xs" data-quick-hex="10 06" data-quick-note="DLE ACK">DLE+ACK</button>
+              <button class="btn btn-xs" data-quick-hex="7E" data-quick-note="HDLC Flag">FLAG 7E</button>
+            </div>
+            <div class="inline-row mt-8">
+              <select id="txFormat" class="input-tiny-select">
+                <option value="hex">HEX</option>
+                <option value="ascii">ASCII</option>
+              </select>
+              <input type="text" id="txPayload" placeholder="Ex: 02 30 30 03 55 (ou texto em modo ASCII)" />
+              <button id="btnSendManualTx" class="btn btn-primary btn-sm">Transmitir (TX)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linha inferior da Aba 1: Analisador de Frame + Regras Auto-Resposta -->
+      <div class="grid-2 mt-16">
+        <div class="card">
+          <div class="card-header">
+            <h2>Analisador de Frames, CRC &amp; Paridade</h2>
+            <button id="btnRunAnalyze" class="btn btn-primary btn-sm">Analisar Bytes</button>
+          </div>
+          <textarea id="analyzeInput" rows="3" placeholder="Cole bytes em hexadecimal (ou clique em qualquer linha RX do Sniffer acima) para testar LRC, SUM-8, CRC-16 (CCITT/XMODEM/MODBUS/X-25), BCD e paridade 7E1..."></textarea>
+          <div id="analyzeOutput" class="analysis-output muted">Nenhum frame analisado ainda.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Regras de Auto-Resposta (Modo Auto-Resposta)</h2>
+          </div>
+          <div id="rulesList" class="stack-list"></div>
+          <div class="divider"></div>
+          <h3 class="subhead">Nova Regra</h3>
+          <div class="form-grid-3">
+            <input type="text" id="ruleName" placeholder="Nome da regra" />
+            <select id="ruleMatchType">
+              <option value="contains_hex">Se RX contém HEX</option>
+              <option value="starts_with_hex">Se RX inicia com HEX</option>
+              <option value="on_connect">Ao conectar (CONNECT)</option>
+              <option value="on_idle_ms">Após silêncio (ms)</option>
+            </select>
+            <input type="text" id="ruleMatchValue" placeholder="Valor HEX ou ms (ex: 05)" />
+            <input type="text" id="ruleReplyHex" placeholder="Responder HEX (ex: 06)" />
+            <input type="number" id="ruleDelayMs" value="60" min="0" placeholder="Atraso ms" />
+            <button id="btnAddRule" class="btn btn-primary btn-sm">Adicionar Regra</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: TERMINAIS TPCI & TÉCNICOS -->
+    <section id="tab-terminals" class="tab-panel">
+      <div class="grid-2-uneven">
+        <div class="card">
+          <div class="card-header">
+            <h2>Terminais TPCI Cadastrados</h2>
+            <button id="btnReloadTerminals" class="btn btn-sm">Recarregar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Terminal TPCI</th>
+                  <th>Série / EPROM</th>
+                  <th>Status</th>
+                  <th>Tarifação</th>
+                  <th>Mídia (Display)</th>
+                  <th>Última Com.</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="terminalsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="divider"></div>
+          <h3 class="subhead">Cadastrar Novo Terminal TPCI</h3>
+          <div class="form-grid-3">
+            <input type="text" id="termNumber" placeholder="Nº Linha TPCI (ex: 101)" />
+            <input type="text" id="termSerial" placeholder="Nº Série (ex: TIP200-001)" value="TIP200-0002" />
+            <input type="text" id="termCnl" placeholder="CNL (ex: 11000)" value="11000" />
+            <select id="termBilling">
+              <option value="autotarifado">Autotarifado</option>
+              <option value="teletarifado">Teletarifado (12kHz/Inv.)</option>
+            </select>
+            <select id="termDisplayMode">
+              <option value="unidades">Exibir Unidades</option>
+              <option value="moeda">Exibir Moeda (R$)</option>
+            </select>
+            <input type="text" id="termMedia" maxlength="16" placeholder="Mídia (16 chars)" value="TIP-200 BANCADA" />
+            <input type="text" id="termF1" placeholder="Tecla F1" value="190" />
+            <input type="text" id="termF2" placeholder="Tecla F2" value="192" />
+            <input type="text" id="termF3" placeholder="Tecla F3" value="193" />
+          </div>
+          <div class="mt-8">
+            <button id="btnAddTerminal" class="btn btn-primary btn-sm">Cadastrar Terminal</button>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <div class="card">
+            <div class="card-header">
+              <h2>Técnicos Autorizados (6+4 dígitos)</h2>
+            </div>
+            <p class="muted small">Registro digitado no TIP-200 em <code>IDENT. TÉCNICO</code> (6 dígitos código + 4 dígitos senha).</p>
+            <div id="techList" class="stack-list mt-8"></div>
+            <div class="form-grid-3 mt-8">
+              <input type="text" id="techCode" maxlength="6" placeholder="Código (6 dig)" />
+              <input type="text" id="techPass" maxlength="4" placeholder="Senha (4 dig)" />
+              <input type="text" id="techName" placeholder="Nome" />
+            </div>
+            <button id="btnAddTech" class="btn btn-primary btn-sm mt-8">Adicionar Técnico</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Políticas de Validação do SSR</h2>
+            </div>
+            <div class="stack-list">
+              <div class="field">
+                <label for="cfgSstpNumber">Número do Terminal SSTP (SSR)</label>
+                <input type="text" id="cfgSstpNumber" />
+              </div>
+              <label class="checkbox-label"><input type="checkbox" id="cfgValTech" /> Validar Técnico (senão: TÉCNICO INVÁLIDO)</label>
+              <label class="checkbox-label"><input type="checkbox" id="cfgValTerm" /> Exigir Terminal Cadastrado (senão: NÃO CADASTRADO)</label>
+              <label class="checkbox-label"><input type="checkbox" id="cfgValEprom" /> Validar Versão EPROM (senão: EPROM INVÁLIDA)</label>
+              <label class="checkbox-label"><input type="checkbox" id="cfgValSeq" /> Validar Nº Sequencial (senão: NUM. SEQ. INVÁLIDO)</label>
+              <label class="checkbox-label"><input type="checkbox" id="cfgAllowReinstall" /> Permitir reinstalar linha já instalada (desmarcar para testar EST. SSTP INVÁLIDO)</label>
+              <button id="btnSaveConfig" class="btn btn-primary btn-sm mt-8">Salvar Configurações</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: TARIFAÇÃO, BILHETES E SESSÕES -->
+    <section id="tab-tariffs" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Tabela de Tarifação &amp; Prefixos Não Tarifados</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="tariffName">Nome da Tabela</label>
+              <input type="text" id="tariffName" />
+            </div>
+            <div class="field">
+              <label for="tariffVersion">Versão</label>
+              <input type="text" id="tariffVersion" />
+            </div>
+            <div class="field">
+              <label for="tariffUnitValue">Valor da Unidade de Crédito (R$)</label>
+              <input type="number" step="0.01" id="tariffUnitValue" />
+            </div>
+            <div class="field">
+              <label for="tariffFreePrefixes">Prefixos Grátis (separados por vírgula)</label>
+              <input type="text" id="tariffFreePrefixes" />
+            </div>
+          </div>
+          <div class="field mt-8">
+            <label for="tariffCadences">Cadências Autotarifado (JSON)</label>
+            <textarea id="tariffCadences" rows="4"></textarea>
+          </div>
+          <button id="btnSaveTariff" class="btn btn-primary btn-sm mt-8">Salvar Tabela</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Bilhetes de Chamadas Coletados</h2>
+            <button id="btnReloadRecords" class="btn btn-sm">Atualizar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data/Hora</th>
+                  <th>TPCI</th>
+                  <th>Tipo</th>
+                  <th>Número</th>
+                  <th>Créd.</th>
+                  <th>Dur.</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header">
+          <h2>Histórico de Sessões de Comunicação &amp; Capturas</h2>
+          <button id="btnReloadSessions" class="btn btn-sm">Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sessão</th>
+                <th>Início</th>
+                <th>Transporte</th>
+                <th>Modo</th>
+                <th>TPCI / Tipo</th>
+                <th>RX / TX</th>
+                <th>Status / Resumo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="sessionsTableBody"></tbody>
+          </table>
+        </div>
+        <div id="sessionInspector" class="mt-16 hidden">
+          <h3 class="subhead" id="inspectorTitle">Detalhes da Sessão</h3>
+          <div id="inspectorBody" class="console-box console-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: SIMULADOR TIP-200 -->
+    <section id="tab-simulator" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Daruma TIP-200 Virtual (Loopback)</h2>
+            <button id="btnQuickVirtualDemo" class="btn btn-accent btn-sm">Ativar Virtual + Emulador SSR</button>
+          </div>
+          <p class="muted small">Permite testar o fluxo completo do SSR (Instalação 00, Dados 04, Desativação 05, Teste 06, Rejeições) no navegador mesmo sem modem físico conectado.</p>
+
+          <div class="tip200-chassis mt-16">
+            <div class="tip200-brand">URMET DARUMA • TIP-200</div>
+            <div class="lcd-bezel">
+              <div class="lcd-line" id="lcdLine1">FORA DE OPERACAO</div>
+              <div class="lcd-line" id="lcdLine2">                </div>
+            </div>
+            <div class="tip200-meta">
+              <span id="simStatusPill" class="pill pill-warn">FORA DE OPERAÇÃO</span>
+              <span id="simClock" class="muted">--/--/---- --:--:--</span>
+            </div>
+          </div>
+
+          <div class="btn-row mt-16">
+            <button class="btn btn-sm" id="btnSimAutotest">Auto-Teste</button>
+            <button class="btn btn-primary btn-sm" data-sim-comm="00">Instalação (00)</button>
+            <button class="btn btn-sm" data-sim-comm="04">Envio Dados (04)</button>
+            <button class="btn btn-sm" data-sim-comm="06">Comunicação Forçada (06)</button>
+            <button class="btn btn-warn btn-sm" data-sim-comm="05">Desativação (05)</button>
+            <button class="btn btn-danger btn-sm" data-sim-comm="03">Falha Cordão (03)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Configuração do Aparelho Virtual</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="simTermNum">Terminal TPCI (Linha)</label>
+              <input type="text" id="simTermNum" value="101" />
+            </div>
+            <div class="field">
+              <label for="simSstpNum">Terminal SSTP (SSR)</label>
+              <input type="text" id="simSstpNum" value="200" />
+            </div>
+            <div class="field">
+              <label for="simTechReg">Registro Técnico (10 dígitos)</label>
+              <input type="text" id="simTechReg" value="0000011234" maxlength="10" />
+            </div>
+            <div class="field">
+              <label for="simSerial">Número de Série</label>
+              <input type="text" id="simSerial" value="TIP200-TESTE-01" />
+            </div>
+            <div class="field">
+              <label for="simEprom">Versão EPROM</label>
+              <input type="text" id="simEprom" value="0100" />
+            </div>
+          </div>
+          <button id="btnSaveSimConfig" class="btn btn-primary btn-sm mt-8">Aplicar no TIP-200 Virtual</button>
+          <p class="hint-box mt-16">
+            <strong>Teste rápido de rejeições:</strong> altere o Registro Técnico para <code>9999999999</code> e clique em <em>Instalação (00)</em> para ver o visor exibir <code>TÉCNICO INVÁLIDO</code>; ou altere o Terminal TPCI para <code>999</code> para ver <code>NÃO CADASTRADO</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: GUIA DE BANCADA -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Ligação Física na Bancada (TIP-200 Real)</h2>
+          <ol class="guide-list">
+            <li><strong>Alimentação da Linha (Manual pág. 6):</strong> O TIP-200 precisa de <strong>44 a 52 VDC</strong> (mínimo 30 VDC) com corrente de enlace entre <strong>20 mA e 70 mA</strong> (ponte 2 × 250 Ω). A polaridade de entrada é indiferente.</li>
+            <li><strong>Topologia Recomendada:</strong>
+              <ul>
+                <li>Ligue o <strong>TIP-200</strong> no <strong>Ramal 101</strong> de um PABX analógico (ex: Intelbras) ou em uma porta FXS de um ATA VoIP (ex: Grandstream/Cisco).</li>
+                <li>Ligue o <strong>Modem USB/Serial 56k</strong> (conectado ao PC) no <strong>Ramal 200</strong> do mesmo PABX (ou segundo ATA em chamada direta).</li>
+              </ul>
+            </li>
+            <li><strong>Teste do Modem Interno do TIP-200:</strong> Segure a tecla de volume (<strong>F4</strong>), tire o fone do gancho, entre com o registro técnico (10 dígitos) e execute <code>AUTO-TESTE</code>. Confirme <code>MODEM OK</code>, <code>EEPROM OK</code> e <code>LEITORA OK</code>.</li>
+            <li><strong>Captura de Instalação (00):</strong>
+              <ul>
+                <li>Aqui no Emulador, selecione o motor <strong>Sniffer Passivo</strong>, escolha a porta <code>COMx</code> do seu modem, perfil <strong>ITU V.22 — 1200 bps</strong> e clique em <strong>Conectar Modem COM</strong>.</li>
+                <li>No TIP-200, vá em <code>INSTALAÇÃO</code>, informe <code>TERMINAL TPCI = 101</code>, <code>TERMINAL SSTP = 200</code> e acione o gancho.</li>
+                <li>O TIP-200 mostrará <code>AGUARDE ... 00</code> e discará para o ramal 200. O modem receberá <code>RING</code>, atenderá com <code>ATA</code> e negociará <code>CONNECT 1200</code>!</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2>Oráculos do Display TIP-200 (Engenharia Reversa)</h2>
+          <p class="muted small">Cada mensagem no visor do telefone revela exatamente até qual camada a comunicação avançou (Manual Seções 4.8.3 e 4.8.4):</p>
+          <div class="table-wrap mt-8">
+            <table>
+              <thead>
+                <tr><th>Display do TIP-200</th><th>Camada</th><th>O que ajustar no Emulador</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>SSTP OCUPADO</code></td><td>Linha/PABX</td><td>Modem fora do gancho ou número ocupado.</td></tr>
+                <tr><td><code>SSTP NÃO RESPONDE</code></td><td>Linha/Modem</td><td>Modem não recebeu <code>RING</code> ou não enviou <code>ATA</code>.</td></tr>
+                <tr><td><code>FALHA DE ENLACE</code></td><td>Modulação</td><td>Modems não fecharam portadora! Teste os perfis <strong>V.22</strong>, <strong>USR &amp;Q0</strong>, <strong>V.23</strong> e <strong>Bell 212A</strong>.</td></tr>
+                <tr><td><code>FALHA DE PROTOCOLO</code></td><td>Protocolo!</td><td><strong>Sucesso físico!</strong> Os modems conectaram — olhe os bytes RX no Sniffer e exporte o JSON!</td></tr>
+                <tr><td><code>TÉCNICO INVÁLIDO</code></td><td>Aplicação</td><td>Protocolo já está sendo aceito! Cadastre o código+senha do técnico.</td></tr>
+                <tr><td><code>NÃO CADASTRADO</code></td><td>Aplicação</td><td>Cadastre o número do Terminal TPCI na Aba 2.</td></tr>
+                <tr><td><code>EST. SSTP INVÁLIDO</code></td><td>Aplicação</td><td>Terminal já está instalado na base; mude status para <code>pendente</code>.</td></tr>
+                <tr><td><code>INICIANDO TABELA...</code></td><td>Download</td><td>Autenticação OK — SSR transferindo tabela de tarifação!</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint-box mt-16">
+            <strong>Dica sobre o Registro Técnico (10 dígitos):</strong> Caso você não tenha uma senha aceita localmente pelo TIP-200 (para entrar no menu de manutenção), será necessário ler a memória <code>EEPROM</code> ou <code>FLASH EPROM</code> da placa controladora (diagrama na pág. 39 do manual) com um gravador/leitor externo para extrair a senha gravada no firmware.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
